@@ -1,9 +1,9 @@
-
+// State management
 let todos = [];
 let userName = '';
 let editingId = null;
 
-// elements ni girl
+// DOM elements
 const nameSection = document.getElementById('nameSection');
 const todoSection = document.getElementById('todoSection');
 const userNameInput = document.getElementById('userName');
@@ -15,9 +15,9 @@ const todoList = document.getElementById('todoList');
 const emptyMessage = document.getElementById('emptyMessage');
 const taskCounter = document.getElementById('taskCounter');
 
-
+// Initialize app
 function init() {
-    
+    // Event listeners
     nameSubmitBtn.addEventListener('click', handleNameSubmit);
     userNameInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') handleNameSubmit();
@@ -31,7 +31,7 @@ function init() {
     userNameInput.focus();
 }
 
-// name
+// Handle name submission
 function handleNameSubmit() {
     const name = userNameInput.value.trim();
     if (name) {
@@ -43,7 +43,7 @@ function handleNameSubmit() {
     }
 }
 
-// add new
+// Handle adding new todo
 function handleAddTodo() {
     const text = newTodoInput.value.trim();
     if (text) {
@@ -59,18 +59,18 @@ function handleAddTodo() {
     }
 }
 
-// delete
+// Handle deleting a todo
 function handleDelete(id) {
     todos = todos.filter(todo => todo.id !== id);
     renderTodos();
 }
 
-// edit
+// Handle editing a todo
 function handleEdit(id, currentText) {
     editingId = id;
     renderTodos();
     
-    
+    // Focus the edit input
     const editInput = document.querySelector(`[data-edit-id="${id}"]`);
     if (editInput) {
         editInput.focus();
@@ -78,7 +78,7 @@ function handleEdit(id, currentText) {
     }
 }
 
-// save edited
+// Handle saving edited todo
 function handleSaveEdit(id) {
     const editInput = document.querySelector(`[data-edit-id="${id}"]`);
     const newText = editInput.value.trim();
@@ -92,13 +92,13 @@ function handleSaveEdit(id) {
     }
 }
 
-// cancel edit
+// Handle canceling edit
 function handleCancelEdit() {
     editingId = null;
     renderTodos();
 }
 
-// toggling completion
+// Handle toggling todo completion
 function handleToggleComplete(id) {
     todos = todos.map(todo =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo
