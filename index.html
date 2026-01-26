@@ -1,0 +1,59 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Name Input Section -->
+    <div id="nameSection" class="name-container">
+        <div class="name-card">
+            <h1>Welcome</h1>
+            <div>
+                <label for="userName">What's your name?</label>
+                <input 
+                    type="text" 
+                    id="userName" 
+                    placeholder="Enter your name"
+                    autocomplete="off"
+                >
+                <button id="nameSubmitBtn">Get Started</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main To-Do App Section -->
+    <div id="todoSection" class="todo-container" style="display: none;">
+        <!-- Header -->
+        <div class="header-card">
+            <h1 id="userGreeting"></h1>
+            <p>Organize your tasks efficiently</p>
+        </div>
+
+        <!-- Add New Task -->
+        <div class="add-task-card">
+            <div class="add-task-form">
+                <input 
+                    type="text" 
+                    id="newTodo" 
+                    placeholder="Add a new task..."
+                    autocomplete="off"
+                >
+                <button id="addTodoBtn">Add</button>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list-card">
+            <p id="emptyMessage" class="empty-message">No tasks yet. Add one to get started!</p>
+            <ul id="todoList"></ul>
+        </div>
+
+        <!-- Task Counter -->
+        <div id="taskCounter" class="task-counter" style="display: none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
