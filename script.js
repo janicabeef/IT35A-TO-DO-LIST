@@ -2,8 +2,9 @@
 let todos = [];
 let userName = '';
 let editingId = null;
+let activityLog = [];
 
-// DOM elements
+//  elements
 const nameSection = document.getElementById('nameSection');
 const todoSection = document.getElementById('todoSection');
 const userNameInput = document.getElementById('userName');
@@ -14,6 +15,8 @@ const addTodoBtn = document.getElementById('addTodoBtn');
 const todoList = document.getElementById('todoList');
 const emptyMessage = document.getElementById('emptyMessage');
 const taskCounter = document.getElementById('taskCounter');
+const activityLogElement = document.getElementById('activityLog');
+const clearLogBtn = document.getElementById('clearLogBtn');
 
 // Initialize app
 function init() {
@@ -28,10 +31,12 @@ function init() {
         if (e.key === 'Enter') handleAddTodo();
     });
 
+    clearLogBtn.addEventListener('click', clearActivityLog);
+
     userNameInput.focus();
 }
 
-// Handle name submission
+//  name submi
 function handleNameSubmit() {
     const name = userNameInput.value.trim();
     if (name) {
@@ -43,7 +48,7 @@ function handleNameSubmit() {
     }
 }
 
-// Handle adding new todo
+//  adding new 
 function handleAddTodo() {
     const text = newTodoInput.value.trim();
     if (text) {
@@ -54,23 +59,34 @@ function handleAddTodo() {
         };
         todos.push(newTodo);
         newTodoInput.value = '';
+        
+        // Log the activity
+        logActivity('add', text);
+        
         renderTodos();
         newTodoInput.focus();
     }
 }
 
-// Handle deleting a todo
+//  deleting 
 function handleDelete(id) {
+    const todoToDelete = todos.find(todo => todo.id === id);
     todos = todos.filter(todo => todo.id !== id);
+    
+    // Log the activity
+    if (todoToDelete) {
+        logActivity('delete', todoToDelete.text);
+    }
+    
     renderTodos();
 }
 
-// Handle editing a todo
+//  editing 
 function handleEdit(id, currentText) {
     editingId = id;
     renderTodos();
     
-    // Focus the edit input
+    //  edit input
     const editInput = document.querySelector(`[data-edit-id="${id}"]`);
     if (editInput) {
         editInput.focus();
@@ -78,27 +94,34 @@ function handleEdit(id, currentText) {
     }
 }
 
-// Handle saving edited todo
+//  saving edited 
 function handleSaveEdit(id) {
     const editInput = document.querySelector(`[data-edit-id="${id}"]`);
     const newText = editInput.value.trim();
     
     if (newText) {
+        const oldTodo = todos.find(todo => todo.id === id);
+        const oldText = oldTodo ? oldTodo.text : '';
+        
         todos = todos.map(todo =>
             todo.id === id ? { ...todo, text: newText } : todo
         );
         editingId = null;
+        
+        // Log the activity
+        logActivity('update', newText, oldText);
+        
         renderTodos();
     }
 }
 
-// Handle canceling edit
+//  cancel edit
 function handleCancelEdit() {
     editingId = null;
     renderTodos();
 }
 
-// Handle toggling todo completion
+//  toggling todo complete
 function handleToggleComplete(id) {
     todos = todos.map(todo =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo
@@ -170,11 +193,59 @@ function renderTodos() {
     taskCounter.textContent = `${completedCount} of ${todos.length} tasks completed`;
 }
 
-// Utility function to escape HTML
+//  function to escape HTML
 function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+
+// Activity Log Functions
+function logActivity(action, taskText, oldText = null) {
+    const timestamp = new Date().toLocaleString();
+    let logMessage = '';
+    
+    switch(action) {
+        case 'add':
+            logMessage = `Added task: "${taskText}"`;
+            break;
+        case 'update':
+            logMessage = `Updated task from "${oldText}" to "${taskText}"`;
+            break;
+        case 'delete':
+            logMessage = `Deleted task: "${taskText}"`;
+            break;
+    }
+    
+    activityLog.unshift({
+        action,
+        message: logMessage,
+        timestamp
+    });
+    
+    renderActivityLog();
+}
+
+function renderActivityLog() {
+    if (activityLog.length === 0) {
+        activityLogElement.innerHTML = '<p class="empty-log">No activity yet</p>';
+        return;
+    }
+    
+    activityLogElement.innerHTML = activityLog.map(log => `
+        <div class="log-entry ${log.action}">
+            <div class="log-action">${log.action}</div>
+            <div class="log-task">${escapeHtml(log.message)}</div>
+            <div class="log-timestamp">${log.timestamp}</div>
+        </div>
+    `).join('');
+}
+
+function clearActivityLog() {
+    if (confirm('Are you sure you want to clear the activity log?')) {
+        activityLog = [];
+        renderActivityLog();
+    }
 }
 
 // SVG Icons

@@ -266,6 +266,105 @@ body {
     font-size: 0.875rem;
 }
 
+/* Activity Log Styles */
+.activity-log-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.activity-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e7e5e4;
+}
+
+.activity-log-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #292524;
+}
+
+.clear-log-btn {
+    padding: 0.5rem 1rem;
+    background-color: #78716c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.clear-log-btn:hover {
+    background-color: #57534e;
+}
+
+.activity-log-content {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.empty-log {
+    text-align: center;
+    color: #a8a29e;
+    padding: 2rem;
+    font-style: italic;
+}
+
+.log-entry {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background-color: #fafaf9;
+    border-left: 3px solid #d6d3d1;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.log-entry:last-child {
+    margin-bottom: 0;
+}
+
+.log-entry.add {
+    border-left-color: #22c55e;
+    background-color: #f0fdf4;
+}
+
+.log-entry.update {
+    border-left-color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+.log-entry.delete {
+    border-left-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+.log-action {
+    font-weight: 600;
+    color: #292524;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.log-task {
+    color: #44403c;
+    margin-top: 0.25rem;
+}
+
+.log-timestamp {
+    color: #78716c;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
 /* Responsive Design */
 @media (max-width: 640px) {
     .add-task-form {
@@ -273,6 +372,16 @@ body {
     }
 
     .add-task-form button {
+        width: 100%;
+    }
+
+    .activity-log-header {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: flex-start;
+    }
+
+    .clear-log-btn {
         width: 100%;
     }
 }
